@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jack Schavey | Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Accessibility -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="container">
+            <a class="logo" href="#home">JS.</a>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <!-- Homepage -->
+        <section id="home" class="hero">
+            <div class="container">
+                <p class="eyebrow">Personal Portfolio</p>
+
+                <h1>Jack Schavey</h1>
+
+                <p>Finance Student | Baylor University</p>
+
+                <a class="button" href="resume.pdf" download>
+                    Download Résumé
+                </a>
+            </div>
+        </section>
+
+        <!-- About Me -->
+        <section id="about" class="section">
+            <div class="container">
+
+                <h2>About Me</h2>
+
+                <p>
+                    I am a finance student at Baylor University
+                    with professional experience in wealth management
+                    and financial analysis.
+                </p>
+
+                <!-- Education -->
+                <h3>Education</h3>
+
+                <p>
+                    Baylor University<br>
+                    Hankamer School of Business<br>
+                    Bachelor of Business Administration in Finance
+                </p>
+
+                <!-- Interests and Goals -->
+                <h3>Interests &amp; Goals</h3>
+
+                <p>
+                    My interests include investing, financial planning,
+                    golf, and fishing. My professional goal is to
+                    pursue a career in private wealth management
+                    and help clients achieve their financial goals.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="section alternate">
+            <div class="container">
+
+                <h2>Skills</h2>
+
+                <div class="grid">
+
+                    <!-- Technical Skills -->
+                    <article class="card">
+
+                        <h3>Technical Skills</h3>
+
+                        <ul class="skill-list">
+                            <li>Microsoft Excel</li>
+                            <li>Financial Analysis</li>
+                            <li>Financial Modeling</li>
+                            <li>Accounting</li>
+                        </ul>
+
+                    </article>
+
+                    <!-- Soft Skills -->
+                    <article class="card">
+
+                        <h3>Soft Skills</h3>
+
+                        <ul class="skill-list">
+                            <li>Leadership</li>
+                            <li>Communication</li>
+                            <li>Teamwork</li>
+                            <li>Problem-Solving</li>
+                        </ul>
+
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience and Projects -->
+        <section id="experience" class="section">
+            <div class="container">
+
+                <h2>Experience &amp; Projects</h2>
+
+                <div class="grid">
+
+                    <!-- Example One -->
+                    <article class="card">
+
+                        <h3>Wealth Management Internship</h3>
+
+                        <p class="subtitle">
+                            Capital Wealth Advisors
+                        </p>
+
+                        <p>
+                            Gained professional experience in
+                            investment operations, financial analysis,
+                            and client service.
+                        </p>
+
+                    </article>
+
+                    <!-- Example Two -->
+                    <article class="card">
+
+                        <h3>Capital Expenditure Project</h3>
+
+                        <p class="subtitle">
+                            Financial Planning Project
+                        </p>
+
+                        <p>
+                            Developed a long-term capital expenditure
+                            model using Microsoft Excel to support
+                            financial planning.
+                        </p>
+
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Financial Calculator -->
+        <section id="calculator" class="section alternate">
+            <div class="container">
+
+                <h2>Compound Growth Calculator</h2>
+
+                <p>
+                    Explore how an investment could grow over time
+                    through compound returns.
+                </p>
+
+                <div class="calculator">
+
+                    <form id="growth-form">
+
+                        <div class="fields">
+
+                            <label>
+                                Initial Investment ($)
+
+                                <input id="principal"
+                                       type="number"
+                                       min="0"
+                                       max="1000000000"
+                                       step="0.01"
+                                       value="1000"
+                                       required>
+                            </label>
+
+                            <label>
+                                Annual Return (%)
+
+                                <input id="rate"
+                                       type="number"
+                                       min="0"
+                                       max="30"
+                                       step="0.1"
+                                       value="7"
+                                       required>
+                            </label>
+
+                            <label>
+                                Years
+
+                                <input id="years"
+                                       type="number"
+                                       min="1"
+                                       max="50"
+                                       step="1"
+                                       value="10"
+                                       required>
+                            </label>
+
+                        </div>
+
+                        <button class="button" type="submit">
+                            Calculate
+                        </button>
+
+                    </form>
+
+                    <output id="result"
+                            for="principal rate years"
+                            aria-live="polite">
+                        Enter values to calculate.
+                    </output>
+
+                    <small>
+                        For educational purposes only.
+                        Actual investment returns may vary.
+                    </small>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section dark">
+            <div class="container">
+
+                <h2>Contact</h2>
+
+                <p>Connect with me professionally.</p>
+
+                <div class="contact-links">
+
+                    <a class="button"
+                       href="mailto:YOUR_EMAIL@example.com">
+                        Email
+                    </a>
+
+                    <a class="button"
+                       href="https://www.linkedin.com/in/YOUR-PROFILE/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        LinkedIn
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; <span id="year">2026</span> Jack Schavey
+    </footer>
+
+</body>
+</html>

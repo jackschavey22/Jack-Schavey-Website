@@ -5,6 +5,7 @@
 
 :root {
     --navy: #0B192C;
+    --navy-light: #142842;
     --white: #FFFFFF;
     --gray: #F4F6F8;
     --text: #475569;
@@ -24,17 +25,18 @@ html {
 
 body {
     margin: 0;
-    font-family: 'DM Sans', sans-serif;
-    color: var(--text);
     background: var(--white);
-    line-height: 1.65;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
 }
 
 h1, h2, h3, .logo {
     font-family: 'Cormorant Garamond', Georgia, serif;
     color: var(--navy);
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.2;
 }
 
 h1 {
@@ -43,13 +45,13 @@ h1 {
 }
 
 h2 {
-    font-size: 2.6rem;
-    margin: 0 0 20px;
+    font-size: 2.8rem;
+    margin: 0 0 24px;
 }
 
 h3 {
-    font-size: 1.65rem;
-    margin: 20px 0 10px;
+    font-size: 1.8rem;
+    margin: 26px 0 12px;
 }
 
 p {
@@ -58,122 +60,84 @@ p {
 
 a {
     color: inherit;
+    text-decoration: none;
 }
 
 .container {
     max-width: 1000px;
-    margin: auto;
+    margin: 0 auto;
     padding: 0 24px;
 }
 
 /* Navigation */
 
-header, .hero, .dark, footer {
-    background: var(--navy);
-    color: #E3EAF4;
-}
-
 header {
     position: sticky;
     top: 0;
-    z-index: 10;
-    border-bottom: 1px solid #34445A;
+    z-index: 100;
+    background: var(--navy);
+    color: var(--white);
+    border-bottom: 1px solid #304057;
 }
 
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    min-height: 75px;
     gap: 16px;
-    min-height: 72px;
 }
 
 .logo {
-    color: white;
+    color: var(--white);
     font-size: 2rem;
-    text-decoration: none;
 }
 
 nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
     list-style: none;
-    padding: 0;
+    gap: 24px;
     margin: 0;
+    padding: 0;
 }
 
 nav a {
-    text-decoration: none;
     font-size: 0.9rem;
+    font-weight: 500;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    color: #A3B0C2;
 }
 
 /* Homepage */
 
 .hero {
-    padding: 85px 0;
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 110px 0;
 }
 
-.hero-inner {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    align-items: center;
-    gap: 48px;
+.hero h1 {
+    color: var(--white);
 }
 
-.hero h1, .dark h2 {
-    color: white;
+.hero p {
+    color: #DCE3ED;
 }
 
 .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
     font-size: 0.75rem;
-}
-
-.hero-art {
-    width: 100%;
-    max-width: 300px;
-    justify-self: center;
-}
-
-/* Buttons */
-
-.button {
-    display: inline-block;
-    border: 1px solid var(--navy);
-    border-radius: 4px;
-    background: var(--navy);
-    color: white;
-    padding: 11px 22px;
-    font: 500 0.9rem 'DM Sans', sans-serif;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.button:hover {
-    background: #263C57;
-}
-
-.hero .button, .dark .button {
-    background: white;
-    color: var(--navy);
-}
-
-.hero .button:hover, .dark .button:hover {
-    background: #DCE3ED;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
 }
 
 /* General Sections */
 
 .section {
-    padding-top: 56px;
-    padding-bottom: 56px;
+    padding: 65px 0;
     text-align: center;
 }
 
@@ -183,67 +147,112 @@ nav a:hover {
     margin-right: auto;
 }
 
-/* Skills */
-
-.skills {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    list-style: none;
-    padding: 0;
-}
-
-.skills li {
-    background: var(--gray);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 7px 15px;
-    color: var(--navy);
-}
-
-/* Experience and Projects */
-
 .alternate {
     background: var(--gray);
 }
 
+/* Buttons */
+
+.button {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--navy);
+    border-radius: 4px;
+    padding: 12px 25px;
+    font: 500 0.9rem 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.button:hover {
+    background: var(--navy-light);
+    transform: translateY(-2px);
+}
+
+.hero .button,
+.dark .button {
+    background: var(--white);
+    color: var(--navy);
+}
+
+.hero .button:hover,
+.dark .button:hover {
+    background: var(--border);
+}
+
+/* Skills and Experience Cards */
+
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.card, .calculator {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 24px;
+    gap: 24px;
+    margin-top: 24px;
 }
 
 .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 30px;
     text-align: left;
+    transition: box-shadow 0.2s ease,
+                transform 0.2s ease;
 }
 
-.card h3, .calculator h3 {
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(11, 25, 44, 0.08);
+}
+
+.card h3 {
     margin-top: 0;
 }
 
-.card p {
+.card p:last-child {
     margin-bottom: 0;
+}
+
+.subtitle {
+    color: var(--navy-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Skills Lists */
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skill-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.skill-list li:last-child {
+    border-bottom: none;
 }
 
 /* Compound Growth Calculator */
 
 .calculator {
-    margin: 24px auto 0;
+    max-width: 800px;
+    margin: 25px auto 0;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 5px;
 }
 
 .fields {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     text-align: left;
 }
 
@@ -255,40 +264,59 @@ label {
 input {
     display: block;
     width: 100%;
-    margin-top: 5px;
-    padding: 10px;
-    font: inherit;
+    padding: 11px;
+    margin-top: 6px;
     border: 1px solid #94A3B8;
     border-radius: 4px;
+    font: inherit;
+    color: var(--navy);
 }
 
 output {
     display: block;
-    font-size: 1.25rem;
-    font-weight: 600;
     color: var(--navy);
-    margin-top: 16px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-top: 20px;
 }
 
 small {
     display: block;
-    margin-top: 8px;
+    font-size: 0.75rem;
+    margin-top: 10px;
 }
 
-/* Contact and Footer */
+/* Contact */
+
+.dark {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.dark h2 {
+    color: var(--white);
+}
+
+.dark p {
+    color: #DCE3ED;
+}
 
 .contact-links {
     display: flex;
     justify-content: center;
-    gap: 12px;
     flex-wrap: wrap;
+    gap: 15px;
 }
 
+/* Footer */
+
 footer {
+    background: var(--navy);
+    color: #A3B0C2;
     text-align: center;
-    padding: 20px;
     font-size: 0.8rem;
-    border-top: 1px solid #34445A;
+    padding: 22px;
+    border-top: 1px solid #304057;
 }
 
 /* Accessibility */
@@ -300,12 +328,12 @@ footer {
 
 .skip-link {
     position: absolute;
-    left: 12px;
     top: -100px;
-    background: white;
+    left: 12px;
+    z-index: 200;
+    background: var(--white);
     color: var(--navy);
     padding: 10px;
-    z-index: 20;
 }
 
 .skip-link:focus {
@@ -325,31 +353,38 @@ footer {
         justify-content: center;
         padding-top: 12px;
         padding-bottom: 12px;
-        gap: 8px;
+        gap: 10px;
     }
 
     nav ul {
-        gap: 16px;
         justify-content: center;
+        gap: 14px;
+    }
+
+    nav a {
+        font-size: 0.8rem;
     }
 
     .hero {
-        padding: 50px 0;
-        text-align: center;
-    }
-
-    .hero-inner, .grid, .fields {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .hero-art {
-        max-width: 190px;
+        padding: 75px 0;
     }
 
     .section {
-        padding-top: 40px;
-        padding-bottom: 40px;
+        padding: 45px 0;
+    }
+
+    h2 {
+        font-size: 2.3rem;
+    }
+
+    .grid,
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .calculator {
+        padding: 22px;
     }
 }
 
